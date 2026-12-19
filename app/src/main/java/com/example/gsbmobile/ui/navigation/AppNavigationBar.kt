@@ -3,6 +3,7 @@ package com.example.gsbmobile.ui.navigation
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -15,6 +16,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -48,7 +50,8 @@ fun AppNavigationBar(modifier: Modifier = Modifier) {
                         icon = {
                             Icon(
                                 painter = painterResource(destination.icon),
-                                contentDescription = destination.label
+                                contentDescription = destination.label,
+                                modifier = Modifier.size(32.dp)
                             )
                         },
                         label = { Text(destination.label) },
