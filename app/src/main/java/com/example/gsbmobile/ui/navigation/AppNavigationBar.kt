@@ -2,6 +2,10 @@ package com.example.gsbmobile.ui.navigation
 
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
@@ -71,8 +75,13 @@ fun AppNavigationBar(modifier: Modifier = Modifier) {
             navController = navController,
             startDestination = AppDestinations.HOME.route,
             modifier = Modifier.padding(innerPadding),
-            enterTransition = { EnterTransition.None },
-            exitTransition = { ExitTransition.None }
+            enterTransition = {
+                fadeIn(tween(210, delayMillis = 90)) +
+                        scaleIn(initialScale = 0.92f, animationSpec = tween(210, delayMillis = 90))
+            },
+            exitTransition = {
+                fadeOut(tween(90))
+            }
         ) {
             composable(AppDestinations.SCHEDULE.route) { ScheduleScreen() }
             composable(AppDestinations.HOME.route) { HomeScreen() }
