@@ -17,13 +17,14 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.gsbmobile.R
@@ -56,42 +57,63 @@ fun HomeScreen(
             color = primary
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(24.dp))
 
-        Box(
+        Text(
+            text = "Vos rendez-vous du jour",
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            color = primary
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Surface(
             modifier = Modifier
-                .weight(1f)
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(28.dp))
-                .background(primary)
-                .padding(20.dp)
+                .weight(1f),
+            shape = RoundedCornerShape(20.dp),
+            color = MaterialTheme.colorScheme.secondary,
+            shadowElevation = 8.dp
         ) {
-            Text(
-                text = "Vos rendez-vous du jour",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.secondary
-            )
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(20.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_schedule),
+                    contentDescription = null,
+                    tint = primary.copy(alpha = 0.25f),
+                    modifier = Modifier.size(64.dp)
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+                Text(
+                    text = "Aucun rendez-vous aujourd'hui",
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.Medium,
+                    color = primary.copy(alpha = 0.6f),
+                    textAlign = TextAlign.Center
+                )
+            }
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(24.dp))
 
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(28.dp))
-                .background(primary)
-                .padding(12.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            ActionTile(
+            ActionCard(
                 iconRes = R.drawable.ic_new_appointment,
-                contentDescription = "Nouveau rendez-vous",
+                label = "Nouveau rendez-vous",
                 onClick = onNewAppointmentClick
             )
-            ActionTile(
+            ActionCard(
                 iconRes = R.drawable.ic_new_professional,
-                contentDescription = "Nouveau professionnel",
+                label = "Nouveau professionnel",
                 onClick = onNewProfessionalClick
             )
         }
@@ -99,33 +121,46 @@ fun HomeScreen(
 }
 
 @Composable
-private fun RowScope.ActionTile(
+private fun RowScope.ActionCard(
     iconRes: Int,
-    contentDescription: String,
+    label: String,
     onClick: () -> Unit
 ) {
-    val onAccent = MaterialTheme.colorScheme.secondary
-
-    Box(
-        modifier = Modifier
-            .weight(1f)
-            .height(104.dp)
-            .clip(RoundedCornerShape(20.dp))
-            .background(Accent)
-            .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center
+    Surface(
+        modifier = Modifier.weight(1f),
+        shape = RoundedCornerShape(20.dp),
+        color = MaterialTheme.colorScheme.secondary,
+        shadowElevation = 6.dp
     ) {
-        Box(
+        Column(
             modifier = Modifier
-                .size(64.dp)
-                .background(onAccent.copy(alpha = 0.16f), CircleShape),
-            contentAlignment = Alignment.Center
+                .fillMaxWidth()
+                .height(112.dp)
+                .clickable(onClick = onClick)
+                .padding(horizontal = 8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
         ) {
-            Icon(
-                painter = painterResource(iconRes),
-                contentDescription = contentDescription,
-                tint = onAccent,
-                modifier = Modifier.size(36.dp)
+            Box(
+                modifier = Modifier
+                    .size(52.dp)
+                    .background(Accent, CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    painter = painterResource(iconRes),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.secondary,
+                    modifier = Modifier.size(28.dp)
+                )
+            }
+            Spacer(modifier = Modifier.height(10.dp))
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+                textAlign = TextAlign.Center
             )
         }
     }
