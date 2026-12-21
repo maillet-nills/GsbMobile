@@ -23,11 +23,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
+import com.example.gsbmobile.data.AppDatabase
 import com.example.gsbmobile.ui.navigation.AppDestinations
 import com.example.gsbmobile.ui.theme.GsbMobileTheme
 import com.example.gsbmobile.ui.theme.Info
 
 class MainActivity : ComponentActivity() {
+    val userDao = AppDatabase.getInstance(applicationContext).userDao()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
