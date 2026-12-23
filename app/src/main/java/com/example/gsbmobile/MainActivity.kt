@@ -24,15 +24,19 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import com.example.gsbmobile.data.AppDatabase
+import com.example.gsbmobile.data.models.ProfessionalDao
+import com.example.gsbmobile.data.models.UserDao
 import com.example.gsbmobile.ui.navigation.AppDestinations
 import com.example.gsbmobile.ui.theme.GsbMobileTheme
 import com.example.gsbmobile.ui.theme.Info
 
 class MainActivity : ComponentActivity() {
-    val userDao = AppDatabase.getInstance(applicationContext).userDao()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        val userDao = AppDatabase.getInstance(applicationContext).userDao()
+        val professionalDao = AppDatabase.getInstance(applicationContext).professionalDao()
         enableEdgeToEdge()
         setContent {
             GsbMobileTheme {
