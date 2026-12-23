@@ -37,6 +37,8 @@ class MainActivity : ComponentActivity() {
 
         val userDao = AppDatabase.getInstance(applicationContext).userDao()
         val professionalDao = AppDatabase.getInstance(applicationContext).professionalDao()
+        val appointmentDao = AppDatabase.getInstance(applicationContext).appointmentDao()
+
         enableEdgeToEdge()
         setContent {
             GsbMobileTheme {
