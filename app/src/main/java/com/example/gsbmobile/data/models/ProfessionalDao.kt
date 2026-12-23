@@ -1,0 +1,30 @@
+package com.example.gsbmobile.data.models
+
+import androidx.room3.Dao
+import androidx.room3.Delete
+import androidx.room3.Insert
+import androidx.room3.Query
+
+@Dao
+interface ProfessionalDao {
+    @Query(
+        """
+        SELECT * FROM Professional
+        """
+    )
+    suspend fun getAllProfessionals(): List<Professional>
+
+    @Query(
+        """
+        SELECT * FROM Professional 
+        WHERE city = :city AND postal_code = :postalCode
+        """
+    )
+    suspend fun findByCityOrPostalCode(city: String, postalCode: String): List<Professional>
+
+    @Insert
+    suspend fun insertProfessional(professional: Professional)
+
+    @Delete
+    suspend fun deleteProfessional(professional: Professional)
+}
