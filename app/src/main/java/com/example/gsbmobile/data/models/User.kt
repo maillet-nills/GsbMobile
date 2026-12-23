@@ -6,7 +6,7 @@ import androidx.room3.PrimaryKey
 
 @Entity
 data class User(
-    @PrimaryKey val id: Int,
+    @PrimaryKey(autoGenerate = true) val id: Int,
     @ColumnInfo(name = "last_name") val lastName: String,
     @ColumnInfo(name = "first_name") val firstName: String,
     @ColumnInfo(name = "email") val email: String,
