@@ -23,8 +23,26 @@ class AppointmentDaoTest {
     private lateinit var appointmentDao: AppointmentDao
 
     private val user = User(1, "Martin", "Jean", "jean.martin@gsb.fr", "123456789")
-    private val paul = Professional(1, "Pierre", "Paul", "Généraliste", "paul.pierre@hopital-de-toulouse.fr", "Toulouse", "31000")
-    private val chris = Professional(2, "Gros", "Chris", "Dentiste", "chris.gros@hopital-de-marseille.fr", "Marseille", "13000")
+    private val paul = Professional(
+        1,
+        "Pierre",
+        "Paul",
+        "paul.pierre@hopital-de-toulouse.fr",
+        "05 12 13 14 15",
+        "Toulouse",
+        "31000",
+        "Généraliste"
+    )
+    private val chris = Professional(
+        2,
+        "Gros",
+        "Chris",
+        "chris.gros@hopital-de-marseille.fr",
+        "05 16 17 18 19",
+        "Marseille",
+        "13000",
+        "Dentiste"
+    )
 
     private val app1 = Appointment(1, LocalDateTime.of(2026,12,23,18,15), 1, 2)
     private val app2 = Appointment(2, LocalDateTime.of(2027,2,4,15,30), 1, 1)
