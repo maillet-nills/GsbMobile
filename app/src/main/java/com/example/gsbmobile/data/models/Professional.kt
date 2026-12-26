@@ -9,8 +9,9 @@ data class Professional (
     @PrimaryKey(autoGenerate = true) val id: Int,
     @ColumnInfo(name = "last_name") val lastName: String,
     @ColumnInfo(name = "first_name") val firstName: String,
-    @ColumnInfo(name = "type") val type: String,
     @ColumnInfo(name = "email") val email: String,
+    @ColumnInfo(name = "phone") val phone: String,
     @ColumnInfo(name = "city") val city: String,
-    @ColumnInfo(name = "postal_code") val postalCode: String
+    @ColumnInfo(name = "postal_code") val postalCode: String,
+    @ColumnInfo(name = "profession") val profession: String
 )

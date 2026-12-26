@@ -16,6 +16,14 @@ interface ProfessionalDao {
 
     @Query(
         """
+        SELECT * FROM Professional
+        WHERE email = :email COLLATE NOCASE LIMIT 1
+        """
+    )
+    suspend fun findByMail(email: String): Professional?
+
+    @Query(
+        """
         SELECT * FROM Professional 
         WHERE city = :city AND postal_code = :postalCode
         """

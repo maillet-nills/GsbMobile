@@ -14,7 +14,7 @@ import com.example.gsbmobile.data.models.User
 import com.example.gsbmobile.data.models.UserDao
 
 @ColumnTypeConverters(Converters::class)
-@Database (entities = [User::class, Professional::class, Appointment::class], version = 1)
+@Database (entities = [User::class, Professional::class, Appointment::class], version = 3)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun userDao() : UserDao
     abstract fun professionalDao(): ProfessionalDao
@@ -31,6 +31,7 @@ abstract class AppDatabase : RoomDatabase() {
                     "gsb-database"
                 )
                     .setDriver(AndroidSQLiteDriver())
+                    .fallbackToDestructiveMigration(dropAllTables = true)
                     .build()
                     .also { instance = it }
             }

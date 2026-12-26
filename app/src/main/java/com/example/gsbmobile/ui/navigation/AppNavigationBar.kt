@@ -26,6 +26,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.gsbmobile.data.models.User
+import com.example.gsbmobile.ui.screens.AddProfessionalScreen
 import com.example.gsbmobile.ui.screens.HomeScreen
 import com.example.gsbmobile.ui.screens.ProfileScreen
 import com.example.gsbmobile.ui.screens.ScheduleScreen
@@ -88,7 +89,17 @@ fun AppNavigationBar(
             }
         ) {
             composable(AppDestinations.SCHEDULE.route) { ScheduleScreen() }
-            composable(AppDestinations.HOME.route) { HomeScreen() }
+            composable(AppDestinations.HOME.route) {
+                HomeScreen(
+                    onNewProfessionalClick = { navController.navigate("addProfessional")}
+                )
+            }
+            composable("addProfessional") {
+                AddProfessionalScreen(
+                    onBackClick = { navController.popBackStack() },
+                    onSaveClick = { navController.navigate(AppDestinations.HOME.route) }
+                )
+            }
             composable(AppDestinations.PROFILE.route) { ProfileScreen() }
         }
     }
