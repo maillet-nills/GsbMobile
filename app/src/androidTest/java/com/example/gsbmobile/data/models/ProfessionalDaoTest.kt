@@ -19,8 +19,26 @@ class ProfessionalDaoTest {
     private lateinit var db: AppDatabase
     private lateinit var dao: ProfessionalDao
 
-    private val paul = Professional(1, "Pierre", "Paul", "Généraliste", "paul.pierre@hopital-de-toulouse.fr", "Toulouse", "31000")
-    private val chris = Professional(2, "Gros", "Chris", "Dentiste", "chris.gros@hopital-de-marseille.fr", "Marseille", "13000")
+    private val paul = Professional(
+        1,
+        "Pierre",
+        "Paul",
+        "paul.pierre@hopital-de-toulouse.fr",
+        "05 12 13 14 15",
+        "Toulouse",
+        "31000",
+        "Généraliste"
+    )
+    private val chris = Professional(
+        2,
+        "Gros",
+        "Chris",
+        "chris.gros@hopital-de-marseille.fr",
+        "05 16 17 18 19",
+        "Marseille",
+        "13000",
+        "Dentiste"
+    )
 
     @Before
     fun createDatabase() {
@@ -83,5 +101,43 @@ class ProfessionalDaoTest {
         val result: List<Professional> = dao.findByCityOrPostalCode("Paris", "75000")
 
         assertEquals(emptyList<Professional>(), result)
+    }
+
+    @Test
+    fun findByMail_afterInsertion_returnsProfessional() = runTest {
+        dao.insertProfessional(paul)
+
+        val result = dao.findByMail("paul.pierre@hopital-de-toulouse.fr")
+
+        assertEquals(paul, result)
+    }
+
+    @Test
+    fun findByMail_unknownEmail_returnsNull() = runTest {
+        dao.insertProfessional(paul)
+
+        val result = dao.findByMail("inconnu@hopital.fr")
+
+        assertNull(result)
+    }
+
+    @Test
+    fun findByMail_ignoreCase() = runTest {
+        dao.insertProfessional(paul)
+
+        val result = dao.findByMail("PAUL.PIERRE@HOPITAL-DE-TOULOUSE.FR")
+
+        assertEquals(paul, result)
+    }
+
+    @Test
+    fun findByMail_doesntTreatJokerCharacters() = runTest {
+        dao.insertProfessional(paul)
+
+        val withPercent = dao.findByMail("%")
+        val withUnderscore = dao.findByMail("paul_pierre@hopital-de-toulouse.fr")
+
+        assertNull(withPercent)
+        assertNull(withUnderscore)
     }
 }
