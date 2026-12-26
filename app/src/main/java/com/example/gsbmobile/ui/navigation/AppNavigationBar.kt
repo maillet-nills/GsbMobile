@@ -25,6 +25,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.gsbmobile.data.models.User
 import com.example.gsbmobile.ui.screens.HomeScreen
 import com.example.gsbmobile.ui.screens.ProfileScreen
 import com.example.gsbmobile.ui.screens.ScheduleScreen
@@ -32,7 +33,10 @@ import com.example.gsbmobile.ui.theme.Info
 
 
 @Composable
-fun AppNavigationBar(modifier: Modifier = Modifier) {
+fun AppNavigationBar(
+    currentUser: User?,
+    modifier: Modifier = Modifier
+) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route

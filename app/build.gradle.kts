@@ -45,6 +45,8 @@ dependencies {
     implementation(libs.room.runtime)
     ksp(libs.room.compiler)
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
+    implementation("androidx.compose.material:material-icons-extended:1.7.8")
+    implementation("at.favre.lib:bcrypt:0.10.2")
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
