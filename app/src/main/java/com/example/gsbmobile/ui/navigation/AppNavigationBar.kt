@@ -109,7 +109,24 @@ fun AppNavigationBar(
                 fadeOut(tween(90))
             }
         ) {
-            composable(AppDestinations.SCHEDULE.route) { ScheduleScreen() }
+            composable(AppDestinations.SCHEDULE.route) {
+                var appointments by remember { mutableStateOf(emptyList<Appointment>()) }
+
+                LaunchedEffect(Unit) {
+                    appointments = appointmentDao.getAllAppointments()
+                }
+
+                ScheduleScreen(
+                    appointments = appointments,
+                    onDeleteClick = {
+                        id ->
+                        scope.launch {
+                            appointments.find { it.id == id }?.let { appointmentDao.deleteAppointment(it) }
+                            appointments = appointmentDao.getAllAppointments()
+                        }
+                    }
+                )
+            }
             composable(AppDestinations.HOME.route) {
                 HomeScreen(
                     onNewAppointmentClick = { navController.navigate("chooseProfessional") },

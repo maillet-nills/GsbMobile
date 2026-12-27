@@ -1,5 +1,7 @@
 package com.example.gsbmobile.ui.screens
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -10,31 +12,53 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.gsbmobile.R
+import com.example.gsbmobile.data.AppDatabase
+import com.example.gsbmobile.data.models.Appointment
+import com.example.gsbmobile.data.models.Professional
+import com.example.gsbmobile.data.models.ProfessionalDao
+import com.example.gsbmobile.data.models.User
 import com.example.gsbmobile.ui.components.CalendarCard
 import com.example.gsbmobile.ui.theme.GsbMobileTheme
+import com.example.gsbmobile.ui.theme.Primary
+import com.example.gsbmobile.ui.theme.Secondary
 import java.time.LocalDate
 
 private val weekDays = listOf("LUN", "MAR", "MER", "JEU", "VEN", "SAM", "DIM")
 
 @Composable
-fun ScheduleScreen(modifier: Modifier = Modifier) {
+fun ScheduleScreen(
+    appointments: List<Appointment>,
+    modifier: Modifier = Modifier,
+    onDeleteClick: (Int) -> Unit
+) {
     val primary = MaterialTheme.colorScheme.primary
 
     var selectedDate by remember { mutableStateOf(LocalDate.now()) }
@@ -75,51 +99,54 @@ fun ScheduleScreen(modifier: Modifier = Modifier) {
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        AppointmentCard()
+
+        appointments.filter { it.date.toLocalDate() == selectedDate }.forEach { appointment ->
+            AppointmentCard(appointment = appointment, selectedDate = selectedDate, onDeleteClick = { id -> onDeleteClick(id)})
+        }
     }
 }
 
 @Composable
-private fun AppointmentCard() {
+private fun AppointmentCard(
+    appointment: Appointment,
+    selectedDate: LocalDate,
+    onDeleteClick: (Int) -> Unit
+) {
     val primary = MaterialTheme.colorScheme.primary
+    val context = LocalContext.current
+    val professionalDao: ProfessionalDao = AppDatabase.getInstance(context).professionalDao()
+    var professional: Professional? by remember { mutableStateOf<Professional?>(null) }
 
-    Surface(
+    LaunchedEffect(Unit) {
+        professional = professionalDao.findById(appointment.professionalId)
+    }
+
+    ElevatedCard(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        color = MaterialTheme.colorScheme.secondary,
-        shadowElevation = 6.dp
+        colors = CardDefaults.elevatedCardColors(containerColor = Secondary),
+        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 6.dp)
     ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 16.dp),
-            verticalAlignment = Alignment.CenterVertically
+        Surface(
+            color = Secondary,
+            shape = CardDefaults.elevatedShape,
         ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_profile),
-                contentDescription = null,
-                tint = primary,
-                modifier = Modifier.size(36.dp)
-            )
+            Row(
+                modifier = Modifier.padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                Icon(Icons.Filled.Person, null, tint = Primary, modifier = Modifier.size(40.dp))
 
-            Spacer(modifier = Modifier.width(20.dp))
-
-            Column {
-                Text(
-                    text = "Nom Prénom",
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = primary
-                )
-                Text(
-                    text = "Profession",
-                    style = MaterialTheme.typography.bodySmall,
-                    fontStyle = FontStyle.Italic,
-                    color = primary.copy(alpha = 0.5f)
-                )
-                Text(
-                    text = "Horaire",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = primary
-                )
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("${professional?.lastName?.uppercase()} ${professional?.firstName}", color = Color.Black, fontWeight = FontWeight.Bold)
+                    Text(professional?.profession?: "Profession", color = Color.Gray, fontSize = 13.sp)
+                    Text(professional?.email?: "Mail", color = Color.DarkGray, fontSize = 12.sp)
+                    Text(professional?.phone?: "Téléphone", color = Color.DarkGray, fontSize = 12.sp)
+                    Text("${appointment.date.hour}:${appointment.date.minute}")
+                }
+                IconButton(onClick = { onDeleteClick(appointment.id) }) {
+                    Icon(Icons.Filled.Delete, "Supprimer", tint = Primary)
+                }
             }
         }
     }
@@ -129,6 +156,6 @@ private fun AppointmentCard() {
 @Composable
 fun ScheduleScreenPreview() {
     GsbMobileTheme {
-        ScheduleScreen()
+        ScheduleScreen(appointments = emptyList(), onDeleteClick = {})
     }
 }

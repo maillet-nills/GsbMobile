@@ -17,6 +17,14 @@ interface ProfessionalDao {
     @Query(
         """
         SELECT * FROM Professional
+        WHERE id = :id COLLATE NOCASE LIMIT 1
+        """
+    )
+    suspend fun findById(id: Int): Professional?
+
+    @Query(
+        """
+        SELECT * FROM Professional
         WHERE email = :email COLLATE NOCASE LIMIT 1
         """
     )
