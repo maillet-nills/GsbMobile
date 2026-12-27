@@ -33,7 +33,7 @@ interface ProfessionalDao {
     @Query(
         """
         SELECT * FROM Professional 
-        WHERE city = :city AND postal_code = :postalCode
+        WHERE city LIKE :city || '%' AND postal_code LIKE :postalCode || '%'
         """
     )
     suspend fun findByCityOrPostalCode(city: String, postalCode: String): List<Professional>

@@ -28,12 +28,17 @@ import com.example.gsbmobile.ui.theme.Secondary
 fun ChooseProfessionalScreen(
     professionals: List<Professional>,
     onBackClick: () -> Unit,
+    onFilterChange: (String, String) -> Unit,
     onDeleteClick: (Int) -> Unit,
     onConfirmClick: (Int) -> Unit
 ) {
     var city by rememberSaveable { mutableStateOf("") }
     var postalCode by rememberSaveable { mutableStateOf("") }
     var selectedId by rememberSaveable { mutableStateOf<Int?>(null) }
+
+    LaunchedEffect(city, postalCode) {
+        onFilterChange(city.trim(), postalCode.trim())
+    }
 
     Column(
         modifier = Modifier
@@ -143,6 +148,7 @@ private fun ChooseProfessionalScreenPreview() {
             Professional(2, "Nom", "Prénom", "mail@exemple.fr", "0600000000", "Ville", "33000", "Profession")
         ),
         onBackClick = {},
+        onFilterChange = { _, _ -> },
         onDeleteClick = {},
         onConfirmClick = {}
     )

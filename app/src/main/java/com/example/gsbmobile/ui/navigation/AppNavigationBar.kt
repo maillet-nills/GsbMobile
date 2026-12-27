@@ -143,11 +143,19 @@ fun AppNavigationBar(
                 ChooseProfessionalScreen(
                     professionals = professionals,
                     onBackClick = { navController.popBackStack() },
-                    onDeleteClick = {
-                        id ->
+                    onFilterChange = { city, postalCode ->
+                        scope.launch {
+                            professionals = if (city.isEmpty() && postalCode.isEmpty()) {
+                                professionalDao.getAllProfessionals()
+                            } else {
+                                professionalDao.findByCityOrPostalCode(city, postalCode)
+                            }
+                        }
+                    },
+                    onDeleteClick = { id ->
                         scope.launch {
                             professionals.find { it.id == id }?.let { professionalDao.deleteProfessional(it) }
-                            professionals = professionalDao.getAllProfessionals()
+                            professionals = professionals.filter { it.id != id }
                         }
                     },
                     onConfirmClick = { id -> navController.navigate("chooseDateTime/$id") }
