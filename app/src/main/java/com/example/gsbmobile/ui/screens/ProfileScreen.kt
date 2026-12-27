@@ -23,15 +23,21 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.gsbmobile.R
+import com.example.gsbmobile.data.models.User
 import com.example.gsbmobile.ui.theme.GsbMobileTheme
 
 @Composable
-fun ProfileScreen(modifier: Modifier = Modifier) {
+fun ProfileScreen(
+    currentUser: User?,
+    modifier: Modifier = Modifier
+) {
     val primary = MaterialTheme.colorScheme.primary
 
     Column(
@@ -104,22 +110,22 @@ fun ProfileScreen(modifier: Modifier = Modifier) {
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Text(
-                    text = "NOM Prénom",
+                    text = (currentUser?.lastName?.uppercase()?: "NOM") + " " + (currentUser?.firstName?: "Prénom"),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = primary
                 )
                 Text(
-                    text = "Âgé.e de X ans",
+                    text = currentUser?.email?: "adresse mail",
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Medium,
                     color = primary
                 )
                 Text(
-                    text = "Né.e le jour/mois/année",
+                    text = "Visiteur médical",
                     style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.Medium,
-                    color = primary
+                    fontSize = 13.sp,
+                    color = Color.Gray
                 )
             }
         }
@@ -130,6 +136,6 @@ fun ProfileScreen(modifier: Modifier = Modifier) {
 @Composable
 fun ProfileScreenPreview() {
     GsbMobileTheme {
-        ProfileScreen()
+        ProfileScreen(currentUser = null)
     }
 }

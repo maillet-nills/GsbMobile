@@ -165,7 +165,7 @@ fun AppNavigationBar(
                     onSaveClick = { navController.navigate(AppDestinations.HOME.route) }
                 )
             }
-            composable(AppDestinations.PROFILE.route) { ProfileScreen() }
+            composable(AppDestinations.PROFILE.route) { ProfileScreen(currentUser = currentUser) }
         }
     }
 }
