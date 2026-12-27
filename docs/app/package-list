@@ -1,0 +1,113 @@
+$dokka.format:html-v1
+$dokka.linkExtension:html
+$dokka.location:com.example.gsbmobile.data.models////PointingToDeclaration/app/com.example.gsbmobile.data.models/index.html
+$dokka.location:com.example.gsbmobile.data.models/Appointment///PointingToDeclaration/app/com.example.gsbmobile.data.models/-appointment/index.html
+$dokka.location:com.example.gsbmobile.data.models/Appointment/Appointment/#kotlin.Int#java.time.LocalDateTime#kotlin.Int#kotlin.Int/PointingToDeclaration/app/com.example.gsbmobile.data.models/-appointment/-appointment.html
+$dokka.location:com.example.gsbmobile.data.models/Appointment/date/#/PointingToDeclaration/app/com.example.gsbmobile.data.models/-appointment/date.html
+$dokka.location:com.example.gsbmobile.data.models/Appointment/id/#/PointingToDeclaration/app/com.example.gsbmobile.data.models/-appointment/id.html
+$dokka.location:com.example.gsbmobile.data.models/Appointment/professionalId/#/PointingToDeclaration/app/com.example.gsbmobile.data.models/-appointment/professional-id.html
+$dokka.location:com.example.gsbmobile.data.models/Appointment/userId/#/PointingToDeclaration/app/com.example.gsbmobile.data.models/-appointment/user-id.html
+$dokka.location:com.example.gsbmobile.data.models/AppointmentDao///PointingToDeclaration/app/com.example.gsbmobile.data.models/-appointment-dao/index.html
+$dokka.location:com.example.gsbmobile.data.models/AppointmentDao/deleteAppointment/#com.example.gsbmobile.data.models.Appointment/PointingToDeclaration/app/com.example.gsbmobile.data.models/-appointment-dao/delete-appointment.html
+$dokka.location:com.example.gsbmobile.data.models/AppointmentDao/findByDate/#java.time.LocalDateTime/PointingToDeclaration/app/com.example.gsbmobile.data.models/-appointment-dao/find-by-date.html
+$dokka.location:com.example.gsbmobile.data.models/AppointmentDao/getAllAppointments/#/PointingToDeclaration/app/com.example.gsbmobile.data.models/-appointment-dao/get-all-appointments.html
+$dokka.location:com.example.gsbmobile.data.models/AppointmentDao/insertAppointment/#com.example.gsbmobile.data.models.Appointment/PointingToDeclaration/app/com.example.gsbmobile.data.models/-appointment-dao/insert-appointment.html
+$dokka.location:com.example.gsbmobile.data.models/Professional///PointingToDeclaration/app/com.example.gsbmobile.data.models/-professional/index.html
+$dokka.location:com.example.gsbmobile.data.models/Professional/Professional/#kotlin.Int#kotlin.String#kotlin.String#kotlin.String#kotlin.String#kotlin.String#kotlin.String#kotlin.String/PointingToDeclaration/app/com.example.gsbmobile.data.models/-professional/-professional.html
+$dokka.location:com.example.gsbmobile.data.models/Professional/city/#/PointingToDeclaration/app/com.example.gsbmobile.data.models/-professional/city.html
+$dokka.location:com.example.gsbmobile.data.models/Professional/email/#/PointingToDeclaration/app/com.example.gsbmobile.data.models/-professional/email.html
+$dokka.location:com.example.gsbmobile.data.models/Professional/firstName/#/PointingToDeclaration/app/com.example.gsbmobile.data.models/-professional/first-name.html
+$dokka.location:com.example.gsbmobile.data.models/Professional/id/#/PointingToDeclaration/app/com.example.gsbmobile.data.models/-professional/id.html
+$dokka.location:com.example.gsbmobile.data.models/Professional/lastName/#/PointingToDeclaration/app/com.example.gsbmobile.data.models/-professional/last-name.html
+$dokka.location:com.example.gsbmobile.data.models/Professional/phone/#/PointingToDeclaration/app/com.example.gsbmobile.data.models/-professional/phone.html
+$dokka.location:com.example.gsbmobile.data.models/Professional/postalCode/#/PointingToDeclaration/app/com.example.gsbmobile.data.models/-professional/postal-code.html
+$dokka.location:com.example.gsbmobile.data.models/Professional/profession/#/PointingToDeclaration/app/com.example.gsbmobile.data.models/-professional/profession.html
+$dokka.location:com.example.gsbmobile.data.models/ProfessionalDao///PointingToDeclaration/app/com.example.gsbmobile.data.models/-professional-dao/index.html
+$dokka.location:com.example.gsbmobile.data.models/ProfessionalDao/deleteProfessional/#com.example.gsbmobile.data.models.Professional/PointingToDeclaration/app/com.example.gsbmobile.data.models/-professional-dao/delete-professional.html
+$dokka.location:com.example.gsbmobile.data.models/ProfessionalDao/findByCityOrPostalCode/#kotlin.String#kotlin.String/PointingToDeclaration/app/com.example.gsbmobile.data.models/-professional-dao/find-by-city-or-postal-code.html
+$dokka.location:com.example.gsbmobile.data.models/ProfessionalDao/findById/#kotlin.Int/PointingToDeclaration/app/com.example.gsbmobile.data.models/-professional-dao/find-by-id.html
+$dokka.location:com.example.gsbmobile.data.models/ProfessionalDao/findByMail/#kotlin.String/PointingToDeclaration/app/com.example.gsbmobile.data.models/-professional-dao/find-by-mail.html
+$dokka.location:com.example.gsbmobile.data.models/ProfessionalDao/getAllProfessionals/#/PointingToDeclaration/app/com.example.gsbmobile.data.models/-professional-dao/get-all-professionals.html
+$dokka.location:com.example.gsbmobile.data.models/ProfessionalDao/insertProfessional/#com.example.gsbmobile.data.models.Professional/PointingToDeclaration/app/com.example.gsbmobile.data.models/-professional-dao/insert-professional.html
+$dokka.location:com.example.gsbmobile.data.models/User///PointingToDeclaration/app/com.example.gsbmobile.data.models/-user/index.html
+$dokka.location:com.example.gsbmobile.data.models/User/User/#kotlin.Int#kotlin.String#kotlin.String#kotlin.String#kotlin.String/PointingToDeclaration/app/com.example.gsbmobile.data.models/-user/-user.html
+$dokka.location:com.example.gsbmobile.data.models/User/email/#/PointingToDeclaration/app/com.example.gsbmobile.data.models/-user/email.html
+$dokka.location:com.example.gsbmobile.data.models/User/firstName/#/PointingToDeclaration/app/com.example.gsbmobile.data.models/-user/first-name.html
+$dokka.location:com.example.gsbmobile.data.models/User/hashedPassword/#/PointingToDeclaration/app/com.example.gsbmobile.data.models/-user/hashed-password.html
+$dokka.location:com.example.gsbmobile.data.models/User/id/#/PointingToDeclaration/app/com.example.gsbmobile.data.models/-user/id.html
+$dokka.location:com.example.gsbmobile.data.models/User/lastName/#/PointingToDeclaration/app/com.example.gsbmobile.data.models/-user/last-name.html
+$dokka.location:com.example.gsbmobile.data.models/UserDao///PointingToDeclaration/app/com.example.gsbmobile.data.models/-user-dao/index.html
+$dokka.location:com.example.gsbmobile.data.models/UserDao/findByMail/#kotlin.String/PointingToDeclaration/app/com.example.gsbmobile.data.models/-user-dao/find-by-mail.html
+$dokka.location:com.example.gsbmobile.data.models/UserDao/findPwdByMail/#kotlin.String/PointingToDeclaration/app/com.example.gsbmobile.data.models/-user-dao/find-pwd-by-mail.html
+$dokka.location:com.example.gsbmobile.data.models/UserDao/insertUser/#com.example.gsbmobile.data.models.User/PointingToDeclaration/app/com.example.gsbmobile.data.models/-user-dao/insert-user.html
+$dokka.location:com.example.gsbmobile.data.vm////PointingToDeclaration/app/com.example.gsbmobile.data.vm/index.html
+$dokka.location:com.example.gsbmobile.data.vm/SessionViewModel///PointingToDeclaration/app/com.example.gsbmobile.data.vm/-session-view-model/index.html
+$dokka.location:com.example.gsbmobile.data.vm/SessionViewModel/SessionViewModel/#/PointingToDeclaration/app/com.example.gsbmobile.data.vm/-session-view-model/-session-view-model.html
+$dokka.location:com.example.gsbmobile.data.vm/SessionViewModel/currentUser/#/PointingToDeclaration/app/com.example.gsbmobile.data.vm/-session-view-model/current-user.html
+$dokka.location:com.example.gsbmobile.data////PointingToDeclaration/app/com.example.gsbmobile.data/index.html
+$dokka.location:com.example.gsbmobile.data/AppDatabase.Companion///PointingToDeclaration/app/com.example.gsbmobile.data/-app-database/-companion/index.html
+$dokka.location:com.example.gsbmobile.data/AppDatabase.Companion/getInstance/#android.content.Context/PointingToDeclaration/app/com.example.gsbmobile.data/-app-database/-companion/get-instance.html
+$dokka.location:com.example.gsbmobile.data/AppDatabase///PointingToDeclaration/app/com.example.gsbmobile.data/-app-database/index.html
+$dokka.location:com.example.gsbmobile.data/AppDatabase/AppDatabase/#/PointingToDeclaration/app/com.example.gsbmobile.data/-app-database/-app-database.html
+$dokka.location:com.example.gsbmobile.data/AppDatabase/appointmentDao/#/PointingToDeclaration/app/com.example.gsbmobile.data/-app-database/appointment-dao.html
+$dokka.location:com.example.gsbmobile.data/AppDatabase/professionalDao/#/PointingToDeclaration/app/com.example.gsbmobile.data/-app-database/professional-dao.html
+$dokka.location:com.example.gsbmobile.data/AppDatabase/userDao/#/PointingToDeclaration/app/com.example.gsbmobile.data/-app-database/user-dao.html
+$dokka.location:com.example.gsbmobile.data/Converters///PointingToDeclaration/app/com.example.gsbmobile.data/-converters/index.html
+$dokka.location:com.example.gsbmobile.data/Converters/Converters/#/PointingToDeclaration/app/com.example.gsbmobile.data/-converters/-converters.html
+$dokka.location:com.example.gsbmobile.data/Converters/fromLocalDateTime/#java.time.LocalDateTime?/PointingToDeclaration/app/com.example.gsbmobile.data/-converters/from-local-date-time.html
+$dokka.location:com.example.gsbmobile.data/Converters/toLocalDateTime/#kotlin.String?/PointingToDeclaration/app/com.example.gsbmobile.data/-converters/to-local-date-time.html
+$dokka.location:com.example.gsbmobile.ui.auth////PointingToDeclaration/app/com.example.gsbmobile.ui.auth/index.html
+$dokka.location:com.example.gsbmobile.ui.auth//AuthLayout/#kotlin.String#kotlin.String#kotlin.String#kotlin.Function0[kotlin.Unit]#kotlin.Function0[kotlin.Unit]#kotlin.Function0[kotlin.Unit]#kotlin.Function1[androidx.compose.foundation.layout.ColumnScope,kotlin.Unit]/PointingToDeclaration/app/com.example.gsbmobile.ui.auth/-auth-layout.html
+$dokka.location:com.example.gsbmobile.ui.auth//AuthPasswordField/#kotlin.String#kotlin.Function1[kotlin.String,kotlin.Unit]#kotlin.String/PointingToDeclaration/app/com.example.gsbmobile.ui.auth/-auth-password-field.html
+$dokka.location:com.example.gsbmobile.ui.auth//AuthTextField/#kotlin.String#kotlin.Function1[kotlin.String,kotlin.Unit]#kotlin.String#androidx.compose.ui.graphics.vector.ImageVector#androidx.compose.ui.text.input.KeyboardType#androidx.compose.ui.text.input.VisualTransformation#kotlin.Function0[kotlin.Unit]?/PointingToDeclaration/app/com.example.gsbmobile.ui.auth/-auth-text-field.html
+$dokka.location:com.example.gsbmobile.ui.auth//LoginScreen/#kotlin.Function0[kotlin.Unit]#kotlin.Function1[com.example.gsbmobile.data.models.User?,kotlin.Unit]#kotlin.Function0[kotlin.Unit]/PointingToDeclaration/app/com.example.gsbmobile.ui.auth/-login-screen.html
+$dokka.location:com.example.gsbmobile.ui.auth//RegisterScreen/#kotlin.Function0[kotlin.Unit]#kotlin.Function0[kotlin.Unit]#kotlin.Function0[kotlin.Unit]/PointingToDeclaration/app/com.example.gsbmobile.ui.auth/-register-screen.html
+$dokka.location:com.example.gsbmobile.ui.components////PointingToDeclaration/app/com.example.gsbmobile.ui.components/index.html
+$dokka.location:com.example.gsbmobile.ui.components//CalendarCard/#java.time.LocalDate?#kotlin.Function1[java.time.LocalDate,kotlin.Unit]#androidx.compose.ui.Modifier/PointingToDeclaration/app/com.example.gsbmobile.ui.components/-calendar-card.html
+$dokka.location:com.example.gsbmobile.ui.components//TimeSlotChip/#kotlin.String#kotlin.Boolean#kotlin.Function0[kotlin.Unit]#androidx.compose.ui.Modifier/PointingToDeclaration/app/com.example.gsbmobile.ui.components/-time-slot-chip.html
+$dokka.location:com.example.gsbmobile.ui.navigation////PointingToDeclaration/app/com.example.gsbmobile.ui.navigation/index.html
+$dokka.location:com.example.gsbmobile.ui.navigation//AppNavigationBar/#com.example.gsbmobile.data.models.User?#androidx.compose.ui.Modifier/PointingToDeclaration/app/com.example.gsbmobile.ui.navigation/-app-navigation-bar.html
+$dokka.location:com.example.gsbmobile.ui.navigation/AppDestinations.HOME///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}app/com.example.gsbmobile.ui.navigation/-app-destinations/-h-o-m-e/index.html
+$dokka.location:com.example.gsbmobile.ui.navigation/AppDestinations.PROFILE///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}app/com.example.gsbmobile.ui.navigation/-app-destinations/-p-r-o-f-i-l-e/index.html
+$dokka.location:com.example.gsbmobile.ui.navigation/AppDestinations.SCHEDULE///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}app/com.example.gsbmobile.ui.navigation/-app-destinations/-s-c-h-e-d-u-l-e/index.html
+$dokka.location:com.example.gsbmobile.ui.navigation/AppDestinations///PointingToDeclaration/app/com.example.gsbmobile.ui.navigation/-app-destinations/index.html
+$dokka.location:com.example.gsbmobile.ui.navigation/AppDestinations/entries/#/PointingToDeclaration/app/com.example.gsbmobile.ui.navigation/-app-destinations/entries.html
+$dokka.location:com.example.gsbmobile.ui.navigation/AppDestinations/icon/#/PointingToDeclaration/app/com.example.gsbmobile.ui.navigation/-app-destinations/icon.html
+$dokka.location:com.example.gsbmobile.ui.navigation/AppDestinations/label/#/PointingToDeclaration/app/com.example.gsbmobile.ui.navigation/-app-destinations/label.html
+$dokka.location:com.example.gsbmobile.ui.navigation/AppDestinations/route/#/PointingToDeclaration/app/com.example.gsbmobile.ui.navigation/-app-destinations/route.html
+$dokka.location:com.example.gsbmobile.ui.navigation/AppDestinations/valueOf/#kotlin.String/PointingToDeclaration/app/com.example.gsbmobile.ui.navigation/-app-destinations/value-of.html
+$dokka.location:com.example.gsbmobile.ui.navigation/AppDestinations/values/#/PointingToDeclaration/app/com.example.gsbmobile.ui.navigation/-app-destinations/values.html
+$dokka.location:com.example.gsbmobile.ui.screens////PointingToDeclaration/app/com.example.gsbmobile.ui.screens/index.html
+$dokka.location:com.example.gsbmobile.ui.screens//AddProfessionalScreen/#kotlin.Function0[kotlin.Unit]#kotlin.Function0[kotlin.Unit]/PointingToDeclaration/app/com.example.gsbmobile.ui.screens/-add-professional-screen.html
+$dokka.location:com.example.gsbmobile.ui.screens//ChooseDateTimeScreen/#kotlin.Function0[kotlin.Unit]#kotlin.Function2[java.time.LocalDate,kotlin.String,kotlin.Unit]#kotlin.collections.List[kotlin.String]/PointingToDeclaration/app/com.example.gsbmobile.ui.screens/-choose-date-time-screen.html
+$dokka.location:com.example.gsbmobile.ui.screens//ChooseProfessionalScreen/#kotlin.collections.List[com.example.gsbmobile.data.models.Professional]#kotlin.Function0[kotlin.Unit]#kotlin.Function2[kotlin.String,kotlin.String,kotlin.Unit]#kotlin.Function1[kotlin.Int,kotlin.Unit]#kotlin.Function1[kotlin.Int,kotlin.Unit]/PointingToDeclaration/app/com.example.gsbmobile.ui.screens/-choose-professional-screen.html
+$dokka.location:com.example.gsbmobile.ui.screens//HomeScreen/#androidx.compose.ui.Modifier#kotlin.Function0[kotlin.Unit]#kotlin.Function0[kotlin.Unit]/PointingToDeclaration/app/com.example.gsbmobile.ui.screens/-home-screen.html
+$dokka.location:com.example.gsbmobile.ui.screens//HomeScreenPreview/#/PointingToDeclaration/app/com.example.gsbmobile.ui.screens/-home-screen-preview.html
+$dokka.location:com.example.gsbmobile.ui.screens//OnStartupScreen/#kotlin.Function0[kotlin.Unit]#kotlin.Function0[kotlin.Unit]/PointingToDeclaration/app/com.example.gsbmobile.ui.screens/-on-startup-screen.html
+$dokka.location:com.example.gsbmobile.ui.screens//ProfileScreen/#com.example.gsbmobile.data.models.User?#androidx.compose.ui.Modifier/PointingToDeclaration/app/com.example.gsbmobile.ui.screens/-profile-screen.html
+$dokka.location:com.example.gsbmobile.ui.screens//ProfileScreenPreview/#/PointingToDeclaration/app/com.example.gsbmobile.ui.screens/-profile-screen-preview.html
+$dokka.location:com.example.gsbmobile.ui.screens//ScheduleScreen/#kotlin.collections.List[com.example.gsbmobile.data.models.Appointment]#androidx.compose.ui.Modifier#kotlin.Function1[kotlin.Int,kotlin.Unit]/PointingToDeclaration/app/com.example.gsbmobile.ui.screens/-schedule-screen.html
+$dokka.location:com.example.gsbmobile.ui.screens//ScheduleScreenPreview/#/PointingToDeclaration/app/com.example.gsbmobile.ui.screens/-schedule-screen-preview.html
+$dokka.location:com.example.gsbmobile.ui.theme////PointingToDeclaration/app/com.example.gsbmobile.ui.theme/index.html
+$dokka.location:com.example.gsbmobile.ui.theme//Accent/#/PointingToDeclaration/app/com.example.gsbmobile.ui.theme/-accent.html
+$dokka.location:com.example.gsbmobile.ui.theme//ButtonPrimary/#/PointingToDeclaration/app/com.example.gsbmobile.ui.theme/-button-primary.html
+$dokka.location:com.example.gsbmobile.ui.theme//ErrorColor/#/PointingToDeclaration/app/com.example.gsbmobile.ui.theme/-error-color.html
+$dokka.location:com.example.gsbmobile.ui.theme//GsbMobileTheme/#kotlin.Function0[kotlin.Unit]/PointingToDeclaration/app/com.example.gsbmobile.ui.theme/-gsb-mobile-theme.html
+$dokka.location:com.example.gsbmobile.ui.theme//Info/#/PointingToDeclaration/app/com.example.gsbmobile.ui.theme/-info.html
+$dokka.location:com.example.gsbmobile.ui.theme//Primary/#/PointingToDeclaration/app/com.example.gsbmobile.ui.theme/-primary.html
+$dokka.location:com.example.gsbmobile.ui.theme//Secondary/#/PointingToDeclaration/app/com.example.gsbmobile.ui.theme/-secondary.html
+$dokka.location:com.example.gsbmobile.ui.theme//Success/#/PointingToDeclaration/app/com.example.gsbmobile.ui.theme/-success.html
+$dokka.location:com.example.gsbmobile.ui.theme//Typography/#/PointingToDeclaration/app/com.example.gsbmobile.ui.theme/-typography.html
+$dokka.location:com.example.gsbmobile////PointingToDeclaration/app/com.example.gsbmobile/index.html
+$dokka.location:com.example.gsbmobile//GsbMobileApp/#/PointingToDeclaration/app/com.example.gsbmobile/-gsb-mobile-app.html
+$dokka.location:com.example.gsbmobile/MainActivity///PointingToDeclaration/app/com.example.gsbmobile/-main-activity/index.html
+$dokka.location:com.example.gsbmobile/MainActivity/MainActivity/#/PointingToDeclaration/app/com.example.gsbmobile/-main-activity/-main-activity.html
+com.example.gsbmobile
+com.example.gsbmobile.data
+com.example.gsbmobile.data.models
+com.example.gsbmobile.data.vm
+com.example.gsbmobile.ui.auth
+com.example.gsbmobile.ui.components
+com.example.gsbmobile.ui.navigation
+com.example.gsbmobile.ui.screens
+com.example.gsbmobile.ui.theme
