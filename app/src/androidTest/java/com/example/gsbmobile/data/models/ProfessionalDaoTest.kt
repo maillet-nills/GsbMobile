@@ -140,4 +140,21 @@ class ProfessionalDaoTest {
         assertNull(withPercent)
         assertNull(withUnderscore)
     }
+
+    @Test
+    fun findById_returnsProfessional() = runTest {
+        dao.insertProfessional(paul)
+
+        val result = dao.findById(1)
+
+        assertEquals(paul, result)
+    }
+
+    @Test
+    fun findById_unknownId_returnsNull() = runTest {
+
+        val result = dao.findById(3)
+
+        assertNull(result)
+    }
 }
