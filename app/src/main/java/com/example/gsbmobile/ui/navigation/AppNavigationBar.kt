@@ -16,21 +16,36 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.savedstate.read
+import com.example.gsbmobile.data.AppDatabase
+import com.example.gsbmobile.data.models.Appointment
+import com.example.gsbmobile.data.models.Professional
 import com.example.gsbmobile.data.models.User
 import com.example.gsbmobile.ui.screens.AddProfessionalScreen
+import com.example.gsbmobile.ui.screens.ChooseDateTimeScreen
+import com.example.gsbmobile.ui.screens.ChooseProfessionalScreen
 import com.example.gsbmobile.ui.screens.HomeScreen
 import com.example.gsbmobile.ui.screens.ProfileScreen
 import com.example.gsbmobile.ui.screens.ScheduleScreen
 import com.example.gsbmobile.ui.theme.Info
+import kotlinx.coroutines.launch
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
 
 
 @Composable
@@ -41,6 +56,12 @@ fun AppNavigationBar(
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
+
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+
+    val professionalDao = AppDatabase.getInstance(context).professionalDao()
+    val appointmentDao = AppDatabase.getInstance(context).appointmentDao()
 
     Scaffold(
         modifier = modifier,
@@ -91,7 +112,51 @@ fun AppNavigationBar(
             composable(AppDestinations.SCHEDULE.route) { ScheduleScreen() }
             composable(AppDestinations.HOME.route) {
                 HomeScreen(
-                    onNewProfessionalClick = { navController.navigate("addProfessional")}
+                    onNewAppointmentClick = { navController.navigate("chooseProfessional") },
+                    onNewProfessionalClick = { navController.navigate("addProfessional") }
+                )
+            }
+            composable("chooseProfessional") {
+                var professionals by remember { mutableStateOf(emptyList<Professional>()) }
+
+                LaunchedEffect(Unit) {
+                    professionals = professionalDao.getAllProfessionals()
+                }
+
+                ChooseProfessionalScreen(
+                    professionals = professionals,
+                    onBackClick = { navController.popBackStack() },
+                    onDeleteClick = {
+                        id ->
+                        scope.launch {
+                            professionals.find { it.id == id }?.let { professionalDao.deleteProfessional(it) }
+                            professionals = professionalDao.getAllProfessionals()
+                        }
+                    },
+                    onConfirmClick = { id -> navController.navigate("chooseDateTime/$id") }
+                )
+            }
+            composable("chooseDateTime/{professionalId}") { entry ->
+                val professionalId = entry.arguments?.read { getString("professionalId") }?.toInt()
+
+                ChooseDateTimeScreen(
+                    onBackClick = { navController.popBackStack() },
+                    onConfirmClick = { date, time ->
+                        if (currentUser != null && professionalId != null) {
+                            scope.launch {
+                                val hour = LocalTime.parse(time, DateTimeFormatter.ofPattern("H:mm"))
+                                appointmentDao.insertAppointment(
+                                    Appointment(
+                                        id = 0,
+                                        date = date.atTime(hour),
+                                        userId = currentUser.id,
+                                        professionalId = professionalId
+                                    )
+                                )
+                                navController.popBackStack(AppDestinations.HOME.route, false)
+                            }
+                        }
+                    }
                 )
             }
             composable("addProfessional") {
