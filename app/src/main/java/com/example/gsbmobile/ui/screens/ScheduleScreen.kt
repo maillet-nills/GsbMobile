@@ -1,7 +1,5 @@
 package com.example.gsbmobile.ui.screens
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -11,35 +9,35 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.gsbmobile.R
+import com.example.gsbmobile.ui.components.CalendarCard
 import com.example.gsbmobile.ui.theme.GsbMobileTheme
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Locale
+import java.time.LocalDate
 
 private val weekDays = listOf("LUN", "MAR", "MER", "JEU", "VEN", "SAM", "DIM")
 
 @Composable
 fun ScheduleScreen(modifier: Modifier = Modifier) {
     val primary = MaterialTheme.colorScheme.primary
+
+    var selectedDate by remember { mutableStateOf(LocalDate.now()) }
 
     Column(
         modifier = modifier
@@ -61,7 +59,10 @@ fun ScheduleScreen(modifier: Modifier = Modifier) {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        CalendarCard()
+        CalendarCard(
+            selectedDate = selectedDate,
+            onDateSelected = { selectedDate = it }
+        )
 
         Spacer(modifier = Modifier.height(24.dp))
 
@@ -75,99 +76,6 @@ fun ScheduleScreen(modifier: Modifier = Modifier) {
         Spacer(modifier = Modifier.height(12.dp))
 
         AppointmentCard()
-    }
-}
-
-@Composable
-private fun CalendarCard() {
-    val primary = MaterialTheme.colorScheme.primary
-    val calendar = remember { Calendar.getInstance() }
-    val today = calendar.get(Calendar.DAY_OF_MONTH)
-    val daysInMonth = calendar.getActualMaximum(Calendar.DAY_OF_MONTH)
-    val offset = remember {
-        val firstDay = calendar.clone() as Calendar
-        firstDay.set(Calendar.DAY_OF_MONTH, 1)
-        (firstDay.get(Calendar.DAY_OF_WEEK) + 5) % 7
-    }
-    val title = remember {
-        SimpleDateFormat("MMMM yyyy", Locale.FRENCH)
-            .format(calendar.time)
-            .replaceFirstChar { it.uppercase() }
-    }
-    val cells = List(offset) { 0 } + (1..daysInMonth).toList()
-    val weeks = (cells + List((7 - cells.size % 7) % 7) { 0 }).chunked(7)
-
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        color = MaterialTheme.colorScheme.secondary,
-        shadowElevation = 8.dp
-    ) {
-        Column(modifier = Modifier.padding(12.dp)) {
-            Text(
-                text = title,
-                modifier = Modifier.fillMaxWidth(),
-                textAlign = TextAlign.Center,
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Medium,
-                color = primary
-            )
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Row(modifier = Modifier.fillMaxWidth()) {
-                weekDays.forEach { day ->
-                    Text(
-                        text = day,
-                        modifier = Modifier.weight(1f),
-                        textAlign = TextAlign.Center,
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = primary.copy(alpha = 0.6f)
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(4.dp))
-
-            weeks.forEach { week ->
-                Row(modifier = Modifier.fillMaxWidth()) {
-                    week.forEach { day ->
-                        DayCell(
-                            day = day,
-                            isToday = day == today,
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun DayCell(day: Int, isToday: Boolean, modifier: Modifier = Modifier) {
-    val primary = MaterialTheme.colorScheme.primary
-
-    Box(
-        modifier = modifier.height(34.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        if (day != 0) {
-            Box(
-                modifier = Modifier
-                    .size(30.dp)
-                    .background(if (isToday) primary else Color.Transparent, CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = day.toString(),
-                    fontSize = 13.sp,
-                    fontWeight = if (isToday) FontWeight.Bold else FontWeight.Medium,
-                    color = if (isToday) MaterialTheme.colorScheme.secondary else primary
-                )
-            }
-        }
     }
 }
 
