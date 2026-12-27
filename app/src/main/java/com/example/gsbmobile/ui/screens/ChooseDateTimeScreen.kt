@@ -23,6 +23,13 @@ import com.example.gsbmobile.ui.theme.Primary
 import com.example.gsbmobile.ui.theme.Secondary
 import java.time.LocalDate
 
+/**
+ * Choix de la date et de l’heure d’un rendez-vous.
+ *
+ * @param onBackClick retour à l’écran précédent
+ * @param onConfirmClick validation avec la date et l’heure
+ * @param timeSlots horaires proposés
+ */
 @Composable
 fun ChooseDateTimeScreen(
     onBackClick: () -> Unit,

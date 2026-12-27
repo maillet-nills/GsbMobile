@@ -13,6 +13,14 @@ import androidx.compose.ui.unit.sp
 import com.example.gsbmobile.ui.theme.Accent
 import com.example.gsbmobile.ui.theme.Secondary
 
+/**
+ * Pastille d’un horaire disponible.
+ *
+ * @param time horaire affiché
+ * @param selected indique si l’horaire est choisi
+ * @param onClick action au clic
+ * @param modifier mise en page
+ */
 @Composable
 fun TimeSlotChip(
     time: String,

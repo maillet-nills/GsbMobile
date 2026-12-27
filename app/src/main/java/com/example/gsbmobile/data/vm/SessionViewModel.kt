@@ -6,6 +6,9 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import com.example.gsbmobile.data.models.User
 
+/**
+ * Conserve l’utilisateur connecté pendant la session.
+ */
 class SessionViewModel : ViewModel() {
     var currentUser by mutableStateOf<User?>(null)
 }

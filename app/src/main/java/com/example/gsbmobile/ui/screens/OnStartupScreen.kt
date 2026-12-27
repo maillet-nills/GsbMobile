@@ -15,6 +15,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+/**
+ * Écran de démarrage.
+ *
+ * @param onLoginClick ouvre la connexion
+ * @param onRegisterClick ouvre l’inscription
+ */
 @Composable
 fun OnStartupScreen(
     onLoginClick: () -> Unit,

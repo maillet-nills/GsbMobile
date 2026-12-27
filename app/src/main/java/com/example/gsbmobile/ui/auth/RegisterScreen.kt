@@ -16,6 +16,13 @@ import com.example.gsbmobile.data.AppDatabase
 import com.example.gsbmobile.data.models.User
 import kotlinx.coroutines.launch
 
+/**
+ * Écran d’inscription.
+ *
+ * @param onBackClick retour à l’écran précédent
+ * @param onRegisterClick action après l’inscription
+ * @param onLoginClick ouvre la connexion
+ */
 @Composable
 fun RegisterScreen(
     onBackClick: () -> Unit,

@@ -48,6 +48,12 @@ import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
 
+/**
+ * Barre de navigation et routes de la partie connectée.
+ *
+ * @param currentUser utilisateur connecté
+ * @param modifier mise en page
+ */
 @Composable
 fun AppNavigationBar(
     currentUser: User?,

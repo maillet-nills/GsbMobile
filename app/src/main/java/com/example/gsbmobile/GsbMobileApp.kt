@@ -11,6 +11,9 @@ import com.example.gsbmobile.ui.screens.OnStartupScreen
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.gsbmobile.data.vm.SessionViewModel
 
+/**
+ * Point d’entrée de l’interface : démarrage, inscription, connexion et partie connectée.
+ */
 @Composable
 fun GsbMobileApp() {
     val navController = rememberNavController()

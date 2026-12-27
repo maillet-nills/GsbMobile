@@ -33,6 +33,12 @@ import com.example.gsbmobile.R
 import com.example.gsbmobile.data.models.User
 import com.example.gsbmobile.ui.theme.GsbMobileTheme
 
+/**
+ * Profil de l’utilisateur connecté.
+ *
+ * @param currentUser utilisateur connecté
+ * @param modifier mise en page
+ */
 @Composable
 fun ProfileScreen(
     currentUser: User?,

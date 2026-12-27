@@ -53,6 +53,13 @@ import java.time.LocalDate
 
 private val weekDays = listOf("LUN", "MAR", "MER", "JEU", "VEN", "SAM", "DIM")
 
+/**
+ * Planning des rendez-vous du jour sélectionné.
+ *
+ * @param appointments rendez-vous enregistrés
+ * @param modifier mise en page
+ * @param onDeleteClick supprime le rendez-vous désigné
+ */
 @Composable
 fun ScheduleScreen(
     appointments: List<Appointment>,
@@ -106,6 +113,13 @@ fun ScheduleScreen(
     }
 }
 
+/**
+ * Carte d’un rendez-vous et de son professionnel.
+ *
+ * @param appointment rendez-vous affiché
+ * @param selectedDate jour sélectionné
+ * @param onDeleteClick action de suppression
+ */
 @Composable
 private fun AppointmentCard(
     appointment: Appointment,

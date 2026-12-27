@@ -27,6 +27,17 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+/**
+ * Structure commune aux écrans de connexion et d’inscription.
+ *
+ * @param title titre de l’écran
+ * @param primaryText texte du bouton principal
+ * @param secondaryText texte du bouton secondaire
+ * @param onBackClick retour à l’écran précédent
+ * @param onPrimaryClick action du bouton principal
+ * @param onSecondaryClick action du bouton secondaire
+ * @param fields champs du formulaire
+ */
 @Composable
 fun AuthLayout(
     title: String,
@@ -103,6 +114,17 @@ fun AuthLayout(
     }
 }
 
+/**
+ * Champ de saisie des formulaires d’authentification.
+ *
+ * @param value texte saisi
+ * @param onValueChange action à chaque modification
+ * @param label libellé du champ
+ * @param icon icône à gauche
+ * @param keyboardType type de clavier
+ * @param visualTransformation transformation d’affichage
+ * @param trailingIcon élément facultatif à droite
+ */
 @Composable
 fun AuthTextField(
     value: String,
@@ -141,6 +163,13 @@ fun AuthTextField(
     )
 }
 
+/**
+ * Champ de mot de passe avec affichage ou masquage.
+ *
+ * @param value mot de passe saisi
+ * @param onValueChange action à chaque modification
+ * @param label libellé du champ
+ */
 @Composable
 fun AuthPasswordField(
     value: String,

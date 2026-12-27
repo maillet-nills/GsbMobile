@@ -25,6 +25,13 @@ import java.util.Locale
 
 private val weekDays = listOf("LUN", "MAR", "MER", "JEU", "VEN", "SAM", "DIM")
 
+/**
+ * Calendrier mensuel permettant de choisir un jour.
+ *
+ * @param selectedDate jour sélectionné
+ * @param onDateSelected action au choix d’un jour
+ * @param modifier mise en page
+ */
 @Composable
 fun CalendarCard(
     selectedDate: LocalDate?,
@@ -96,6 +103,14 @@ fun CalendarCard(
     }
 }
 
+/**
+ * Case d’un jour du calendrier.
+ *
+ * @param date jour affiché, `null` pour une case vide
+ * @param isSelected indique si le jour est sélectionné
+ * @param onClick action au clic
+ * @param modifier mise en page
+ */
 @Composable
 private fun DayCell(
     date: LocalDate?,

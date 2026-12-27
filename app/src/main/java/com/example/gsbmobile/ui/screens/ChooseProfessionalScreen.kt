@@ -24,6 +24,15 @@ import com.example.gsbmobile.data.models.Professional
 import com.example.gsbmobile.ui.theme.Primary
 import com.example.gsbmobile.ui.theme.Secondary
 
+/**
+ * Liste des professionnels avec recherche et sélection.
+ *
+ * @param professionals professionnels affichés
+ * @param onBackClick retour à l’écran précédent
+ * @param onFilterChange reçoit la ville et le code postal
+ * @param onDeleteClick supprime le professionnel désigné
+ * @param onConfirmClick valide le professionnel choisi
+ */
 @Composable
 fun ChooseProfessionalScreen(
     professionals: List<Professional>,
@@ -101,6 +110,14 @@ fun ChooseProfessionalScreen(
     }
 }
 
+/**
+ * Carte d’un professionnel.
+ *
+ * @param professional professionnel affiché
+ * @param selected indique s’il est choisi
+ * @param onClick action de sélection
+ * @param onDeleteClick action de suppression
+ */
 @Composable
 private fun ProfessionalCard(
     professional: Professional,

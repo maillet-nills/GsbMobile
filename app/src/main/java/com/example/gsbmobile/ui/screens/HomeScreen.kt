@@ -31,6 +31,13 @@ import com.example.gsbmobile.R
 import com.example.gsbmobile.ui.theme.Accent
 import com.example.gsbmobile.ui.theme.GsbMobileTheme
 
+/**
+ * Tableau de bord avec les raccourcis de création.
+ *
+ * @param modifier mise en page
+ * @param onNewAppointmentClick ouvre la prise de rendez-vous
+ * @param onNewProfessionalClick ouvre l’ajout d’un professionnel
+ */
 @Composable
 fun HomeScreen(
     modifier: Modifier = Modifier,
@@ -120,6 +127,13 @@ fun HomeScreen(
     }
 }
 
+/**
+ * Bouton d’action du tableau de bord.
+ *
+ * @param iconRes ressource de l’icône
+ * @param label libellé
+ * @param onClick action au clic
+ */
 @Composable
 private fun RowScope.ActionCard(
     iconRes: Int,

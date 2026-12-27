@@ -29,6 +29,12 @@ import kotlinx.coroutines.launch
 
 private val BorderGray = Color(0xFFE0E0E0)
 
+/**
+ * Formulaire d’enregistrement d’un professionnel.
+ *
+ * @param onBackClick retour à l’écran précédent
+ * @param onSaveClick action après l’enregistrement
+ */
 @Composable
 fun AddProfessionalScreen(
     onBackClick: () -> Unit,
@@ -122,6 +128,11 @@ fun AddProfessionalScreen(
     }
 }
 
+/**
+ * Carte encadrant un groupe de champs.
+ *
+ * @param content contenu de la carte
+ */
 @Composable
 private fun FormCard(content: @Composable ColumnScope.() -> Unit) {
     OutlinedCard(
@@ -137,6 +148,16 @@ private fun FormCard(content: @Composable ColumnScope.() -> Unit) {
     }
 }
 
+/**
+ * Champ de formulaire avec libellé.
+ *
+ * @param value texte saisi
+ * @param onValueChange action à chaque modification
+ * @param label libellé
+ * @param placeholder indication du champ vide
+ * @param modifier mise en page
+ * @param keyboardType type de clavier
+ */
 @Composable
 private fun FormField(
     value: String,
@@ -161,6 +182,9 @@ private fun FormField(
     }
 }
 
+/**
+ * @return les couleurs communes aux champs
+ */
 @Composable
 private fun formFieldColors() = OutlinedTextFieldDefaults.colors(
     focusedTextColor = Color.Black,

@@ -4,6 +4,18 @@ import androidx.room3.ColumnInfo
 import androidx.room3.Entity
 import androidx.room3.PrimaryKey
 
+/**
+ * Professionnel de santé enregistré par le visiteur médical.
+ *
+ * @property id identifiant généré par la base
+ * @property lastName nom
+ * @property firstName prénom
+ * @property email adresse mail
+ * @property phone numéro de téléphone
+ * @property city ville
+ * @property postalCode code postal
+ * @property profession type de professionnel
+ */
 @Entity
 data class Professional (
     @PrimaryKey(autoGenerate = true) val id: Int,

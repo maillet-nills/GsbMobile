@@ -7,6 +7,14 @@ import androidx.room3.Index
 import androidx.room3.PrimaryKey
 import java.time.LocalDateTime
 
+/**
+ * Rendez-vous entre un utilisateur et un professionnel.
+ *
+ * @property id identifiant généré par la base
+ * @property date date et heure du rendez-vous
+ * @property userId identifiant de l’utilisateur
+ * @property professionalId identifiant du professionnel
+ */
 @Entity (
     foreignKeys = [
         ForeignKey(

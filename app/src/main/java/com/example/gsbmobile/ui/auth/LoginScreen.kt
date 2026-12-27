@@ -13,6 +13,13 @@ import com.example.gsbmobile.data.AppDatabase
 import com.example.gsbmobile.data.models.User
 import kotlinx.coroutines.launch
 
+/**
+ * Écran de connexion, avec vérification BCrypt.
+ *
+ * @param onBackClick retour à l’écran précédent
+ * @param onLoginClick action après connexion, avec l’utilisateur
+ * @param onRegisterClick ouvre l’inscription
+ */
 @Composable
 fun LoginScreen(
     onBackClick: () -> Unit,
